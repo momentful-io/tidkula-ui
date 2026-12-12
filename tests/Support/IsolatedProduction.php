@@ -49,6 +49,8 @@ final class IsolatedProduction
             PHP;
         return new Process([PHP_BINARY, '-r', $bootstrap . "\n" . $script, $this->directory], env: array_replace([
             'APP_ENV' => 'prod', 'APP_DEBUG' => '0', 'APP_SECRET' => str_repeat('s', 64),
+            // Older Symfony Process versions pass on PHPUnit's Dotenv list, letting .env overwrite APP_SECRET.
+            'SYMFONY_DOTENV_VARS' => false,
             'TIDKULA_DATABASE_PATH' => $this->directory . '/index.sqlite',
             'SYMFONY_TRUSTED_HOSTS' => false, 'SYMFONY_TRUSTED_PROXIES' => false,
         ], $environment));
