@@ -1,0 +1,192 @@
+{
+  "publisher": {
+    "name": {
+      "en": "Olympus Mons Arts Dome (fictional example)",
+      "de": "Kulturkuppel Olympus Mons (fiktives Beispiel)"
+    }
+  },
+  "locations": {
+    "dome": {
+      "name": {
+        "en": "Olympus Mons Arts Dome",
+        "de": "Kulturkuppel Olympus Mons"
+      },
+      "locality": "Olympus Mons",
+      "region": "Mars"
+    },
+    "space-bar": {
+      "name": {
+        "en": "The Space Bar",
+        "de": "Die Space Bar"
+      },
+      "locality": "Valles Marineris",
+      "region": "Mars"
+    }
+  },
+  "publications": [
+    {
+      "slug": "dome",
+      "structure": "collection",
+      "type": "Calendar",
+      "name": {
+        "en": "Events at Olympus Mons Arts Dome",
+        "de": "Veranstaltungen in der Kulturkuppel Olympus Mons"
+      },
+      "summary": {
+        "en": "Concerts, readings and courses under a dome on the highest volcano of the solar system. Fictional example.",
+        "de": "Konzerte, Lesungen und Kurse unter einer Kuppel auf dem höchsten Vulkan des Sonnensystems. Fiktives Beispiel."
+      }
+    },
+    {
+      "slug": "festival",
+      "structure": "entry",
+      "type": "Event",
+      "partOf": "dome",
+      "location": "dome",
+      "time": {
+        "kind": "date",
+        "day": 21,
+        "days": 3
+      },
+      "name": {
+        "en": "Two Moons Festival",
+        "de": "Zwei-Monde-Festival"
+      },
+      "summary": {
+        "en": "Three days of music while Phobos and Deimos cross the sky. Fictional example.",
+        "de": "Drei Tage Musik, während Phobos und Deimos über den Himmel ziehen. Fiktives Beispiel."
+      }
+    },
+    {
+      "slug": "book-fair",
+      "structure": "entry",
+      "type": "Event",
+      "partOf": "dome",
+      "location": "dome",
+      "time": {
+        "kind": "date",
+        "day": 142,
+        "days": 3
+      },
+      "cancelled": true,
+      "expiresDay": 172,
+      "name": {
+        "en": "Dust Storm Book Fair",
+        "de": "Staubsturm-Buchmesse"
+      },
+      "summary": {
+        "en": "Cancelled: a regional dust storm is forecast. Fictional example.",
+        "de": "Abgesagt: Für die Region ist ein Staubsturm angekündigt. Fiktives Beispiel."
+      }
+    },
+    {
+      "slug": "film-days",
+      "structure": "entry",
+      "type": "Event",
+      "partOf": "dome",
+      "location": "dome",
+      "time": {
+        "kind": "date",
+        "day": -40,
+        "days": 3
+      },
+      "name": {
+        "en": "Red Planet Film Days",
+        "de": "Filmtage auf dem Roten Planeten"
+      },
+      "summary": {
+        "en": "Films about first contact, projected onto the dome. Fictional example.",
+        "de": "Filme über den ersten Kontakt, projiziert auf die Kuppel. Fiktives Beispiel."
+      }
+    },
+    {
+      "slug": "schedule",
+      "structure": "collection",
+      "type": "Schedule",
+      "partOf": "festival",
+      "location": "dome",
+      "time": {
+        "kind": "date",
+        "day": 21,
+        "days": 3
+      },
+      "name": {
+        "en": "Two Moons Festival schedule",
+        "de": "Programm des Zwei-Monde-Festivals"
+      },
+      "summary": {
+        "en": "Concerts and workshops of the Two Moons Festival. Fictional example.",
+        "de": "Konzerte und Workshops des Zwei-Monde-Festivals. Fiktives Beispiel."
+      }
+    },
+    {
+      "slug": "opening",
+      "structure": "entry",
+      "type": "Session",
+      "partOf": "schedule",
+      "location": "dome",
+      "time": {
+        "kind": "interval",
+        "day": 21,
+        "start": "10:30",
+        "end": "11:30"
+      },
+      "name": {
+        "en": "Opening concert in low gravity",
+        "de": "Eröffnungskonzert in geringer Schwerkraft"
+      },
+      "summary": {
+        "en": "The dome orchestra opens the festival at 0.38 g. Fictional example.",
+        "de": "Das Kuppelorchester eröffnet das Festival bei 0,38 g. Fiktives Beispiel."
+      }
+    },
+    {
+      "slug": "workshop",
+      "structure": "entry",
+      "type": "Session",
+      "partOf": "schedule",
+      "location": "dome",
+      "name": {
+        "en": "Workshop: Growing potatoes in regolith",
+        "de": "Workshop: Kartoffeln im Regolith anbauen"
+      },
+      "summary": {
+        "en": "Bring gloves. Water is provided. Fictional example.",
+        "de": "Handschuhe mitbringen, Wasser ist vorhanden. Fiktives Beispiel."
+      }
+    },
+    {
+      "slug": "closing",
+      "structure": "entry",
+      "type": "Session",
+      "partOf": "schedule",
+      "location": "space-bar",
+      "time": {
+        "kind": "start",
+        "day": 23,
+        "start": "17:00"
+      },
+      "name": {
+        "en": "Blue sunset concert",
+        "de": "Konzert zum blauen Sonnenuntergang"
+      },
+      "summary": {
+        "en": "On Mars, sunsets are blue. Watch one from The Space Bar on the edge of the largest canyon in the solar system. A shuttle leaves the dome every hour. Fictional example.",
+        "de": "Auf dem Mars sind Sonnenuntergänge blau. Erlebe einen in der Space Bar am Rand des größten Canyons im Sonnensystem. Ein Shuttle fährt stündlich ab der Kuppel. Fiktives Beispiel."
+      }
+    },
+    {
+      "slug": "yoga",
+      "structure": "collection",
+      "type": "Programme",
+      "name": {
+        "en": "Low-gravity yoga for beginners",
+        "de": "Yoga in geringer Schwerkraft für Anfänger"
+      },
+      "summary": {
+        "en": "Eight weekly lessons that start whenever you like. At 0.38 g, every pose lasts a little longer. Fictional example.",
+        "de": "Acht wöchentliche Stunden, Beginn jederzeit. Bei 0,38 g hält jede Pose ein wenig länger. Fiktives Beispiel."
+      }
+    }
+  ]
+}

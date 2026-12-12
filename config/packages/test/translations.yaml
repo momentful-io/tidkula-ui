@@ -1,0 +1,5 @@
+# The second language is test data only; the application ships English alone.
+framework:
+  enabled_locales: [en, de]
+  translator:
+    paths: ['%kernel.project_dir%/tests/Fixtures/translations']

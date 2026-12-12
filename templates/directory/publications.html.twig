@@ -1,0 +1,12 @@
+{% extends "base.html.twig" %}
+{% import 'macros.html.twig' as m %}
+{% block title %}{{ 'title.named'|trans({'%name%': heading|trans}) }}{% endblock %}
+{% block body %}
+  <h1>{{ heading|trans }}</h1>
+  {{ m.sort(sort, filters) }}
+  {{ m.names(result.items) }}
+  {% if result.items is empty %}
+    <p>{{ emptyMessage|trans }}</p>
+  {% endif %}
+  {{ m.pagination(result, filters, route, routeParameters) }}
+{% endblock %}

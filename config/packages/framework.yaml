@@ -1,0 +1,18 @@
+framework:
+  default_locale: en
+  enabled_locales: [en]
+  set_locale_from_accept_language: true
+  translator:
+    default_path: '%kernel.project_dir%/translations'
+    fallbacks: [en]
+  secret: '%env(APP_SECRET)%'
+  http_method_override: false
+  handle_all_throwables: true
+  router:
+    utf8: true
+  php_errors:
+    log: true
+
+when@test:
+  framework:
+    test: true

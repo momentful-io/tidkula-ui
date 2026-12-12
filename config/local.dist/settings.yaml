@@ -1,0 +1,13 @@
+# Settings of this installation. An update of Tidkula UI does not change this file.
+# After a change, run: php bin/console cache:clear
+
+tidkula_core:
+    # The publishers whose content the application shows.
+    # After a change, also run: php bin/console tidkula:source:load
+    sources:
+        # - descriptor: https://publisher.example/date/service
+        #   publisher: https://publisher.example/date
+
+tidkula_ui:
+    # The time zone in which a day begins and ends
+    # timezone: Europe/Berlin

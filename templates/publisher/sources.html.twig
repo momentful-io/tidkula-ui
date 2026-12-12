@@ -1,0 +1,30 @@
+{% extends "base.html.twig" %}
+{% import 'macros.html.twig' as m %}
+{% block title %}
+  {{ 'title.sources'|trans }}
+{% endblock %}
+{% block body %}
+  <h1>
+    {{ 'source.freshness'|trans }}
+  </h1>
+  {% for source in sources %}
+    <article>
+      <h2>
+        {{ m.text(source.displayName) }}
+      </h2>
+      <p>
+        {{ source.publisher }}
+      </p>
+      <p>
+        {% if source.lastSuccess %}{{ 'source.last_sync'|trans({'%time%': ui_date(source.lastSuccess, 'date.timestamp')}) }}{% else %}{{ 'source.no_sync'|trans }}{% endif %}
+      </p>
+      <p>
+        {{ (not source.enabled ? 'source.disabled' : (source.error ? 'source.incomplete' : 'source.available'))|trans }}
+      </p>
+    </article>
+  {% else %}
+    <p>
+      {{ 'source.none'|trans }}
+    </p>
+  {% endfor %}
+{% endblock %}

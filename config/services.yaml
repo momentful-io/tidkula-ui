@@ -1,0 +1,36 @@
+parameters:
+  tidkula.default_database_path: '%kernel.project_dir%/var/tidkula.sqlite'
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+  App\Controller\:
+    resource: '../src/Controller/'
+    tags: ['controller.service_arguments']
+  App\Configuration\SourceCode:
+    public: true
+    arguments:
+      $environment: '%kernel.environment%'
+      $url: '%env(TIDKULA_SOURCE_URL)%'
+  App\Configuration\Secret:
+    public: true
+    arguments:
+      $environment: '%kernel.environment%'
+      $secret: '%kernel.secret%'
+  App\Twig\Display: ~
+  App\EventSubscriber\PublicErrors:
+    arguments:
+      $localeListener: '@locale_listener'
+      $localeAware: '@locale_aware_listener'
+  App\Http\QueryParameters: ~
+  App\EventSubscriber\NoStore: ~
+  App\EventSubscriber\SecurityHeaders: ~
+
+when@dev:
+  imports:
+    - { resource: local/settings.yaml, ignore_errors: not_found }
+
+when@prod:
+  imports:
+    - { resource: local/settings.yaml, ignore_errors: not_found }

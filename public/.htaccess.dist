@@ -1,0 +1,11 @@
+# Template for Apache: copy this file to ".htaccess".
+# If there is no file for an address, index.php answers the request.
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    FallbackResource /index.php
+</IfModule>

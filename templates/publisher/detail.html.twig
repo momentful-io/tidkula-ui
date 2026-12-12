@@ -1,0 +1,47 @@
+{% extends "base.html.twig" %}
+{% import 'macros.html.twig' as m %}
+{% block title %}
+  {{ 'title.named'|trans({'%name%': display_text(publisher.displayName).value ?: url_host(publisher.publisher)}) }}
+{% endblock %}
+{% block main_class %}content-main detail-page{% endblock %}
+{% block body %}
+  <h1>
+    {{ m.text(publisher.displayName) }}
+    {% if publisher.displayName is null %}
+      {{ url_host(publisher.publisher) }}
+    {% endif %}
+  </h1>
+  {% if https_url(publisher.url) %}
+    <p>
+      {{ 'publisher.homepage'|trans }} <a href="{{ https_url(publisher.url) }}" rel="noreferrer">{{ publisher.url }}</a>
+    </p>
+  {% endif %}
+  <p>
+    {% if publisher.lastSuccess %}{{ 'source.last_sync'|trans({'%time%': ui_date(publisher.lastSuccess, 'date.timestamp')}) }}{% else %}{{ 'source.no_sync'|trans }}{% endif %}
+  </p>
+  <p>
+    <a href="{{ query_url(path('tidkula_search'), {publisher:publisher.publisher}) }}">{{ 'publisher.search'|trans }}</a>
+  </p>
+  <h2>
+    {{ 'directory.collections'|trans }}
+  </h2>{{ m.names(collections.items) }}
+  {% if collections.items is empty %}
+    <p>
+      {{ 'directory.no_collections'|trans }}
+    </p>
+  {% endif %}
+  <p class="full-list-link">
+    <a href="{{ query_url(path('tidkula_collections'), {publisher:publisher.publisher}) }}">{{ 'publisher.all_collections'|trans }}</a>
+  </p>
+  <h2>
+    {{ 'directory.entries'|trans }}
+  </h2>{{ m.names(entries.items) }}
+  {% if entries.items is empty %}
+    <p>
+      {{ 'directory.no_entries'|trans }}
+    </p>
+  {% endif %}
+  <p class="full-list-link">
+    <a href="{{ query_url(path('tidkula_entries'), {publisher:publisher.publisher}) }}">{{ 'publisher.all_entries'|trans }}</a>
+  </p>
+{% endblock %}

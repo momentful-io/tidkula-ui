@@ -1,0 +1,6 @@
+twig:
+  default_path: '%kernel.project_dir%/templates'
+  strict_variables: true
+  globals:
+    source_code: '@App\Configuration\SourceCode'
+    ui_settings: '@App\Configuration\Settings'

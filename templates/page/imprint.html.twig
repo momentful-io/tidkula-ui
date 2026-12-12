@@ -1,0 +1,14 @@
+{% extends "base.html.twig" %}
+{% block title %}{{ 'title.imprint'|trans }}{% endblock %}
+{% block body %}
+  <h1>
+    {{ 'imprint.heading'|trans }}
+  </h1>
+  {% if imprint is not null %}
+    {{ imprint|raw }}
+  {% else %}
+    <p>
+      {{ 'imprint.unavailable'|trans }}
+    </p>
+  {% endif %}
+{% endblock %}

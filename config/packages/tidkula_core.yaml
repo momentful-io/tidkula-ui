@@ -1,0 +1,4 @@
+tidkula_core:
+  database_path: '%env(default:tidkula.default_database_path:TIDKULA_DATABASE_PATH)%'
+  table_prefix: '%env(TIDKULA_TABLE_PREFIX)%'
+  busy_timeout_ms: '%env(int:TIDKULA_BUSY_TIMEOUT_MS)%'

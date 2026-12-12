@@ -1,0 +1,23 @@
+{# JSON is page data, never executable code. Escape HTML delimiters before embedding. #}
+<script type="application/json" id="ui-messages">
+{{ {
+  menuOpen: 'navigation.open'|trans,
+  menuClose: 'navigation.close'|trans,
+  cancelClose: 'dialog.cancel_close'|trans,
+  ok: 'dialog.ok'|trans,
+  cancel: 'dialog.cancel'|trans,
+  clear: 'dialog.clear'|trans,
+  loadPublishers: 'dialog.load_publishers'|trans,
+  morePublishers: 'dialog.more_publishers'|trans,
+  publishersUnavailable: 'dialog.publishers_unavailable'|trans,
+  invalidDateRange: 'dialog.invalid_date_range'|trans,
+  dateFrom: 'filter.from'|trans,
+  dateTo: 'filter.to'|trans,
+  filters: {
+    type: 'filter.type'|trans,
+    date: 'filter.date'|trans,
+    location: 'filter.location'|trans,
+    publisher: 'filter.publisher'|trans
+  }
+}|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}
+</script>

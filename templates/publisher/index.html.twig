@@ -1,0 +1,17 @@
+{% extends "base.html.twig" %}
+{% import 'macros.html.twig' as m %}
+{% block title %}{{ 'title.publishers'|trans }}{% endblock %}
+{% block body %}
+  <h1>{{ 'directory.publishers'|trans }}</h1>
+  <p><a href="{{ path('tidkula_sources') }}">{{ 'source.freshness'|trans }}</a></p>
+  {{ m.sort(sort, filters, false) }}
+  <ul class="directory-list">
+    {% for publisher in result.items %}
+      <li>{{ m.publisher(publisher, publisher.publisher) }}</li>
+    {% endfor %}
+  </ul>
+  {% if result.items is empty %}
+    <p>{{ 'directory.no_publishers'|trans }}</p>
+  {% endif %}
+  {{ m.pagination(result, filters, 'tidkula_publishers') }}
+{% endblock %}

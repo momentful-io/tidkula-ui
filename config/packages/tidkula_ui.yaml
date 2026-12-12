@@ -1,0 +1,8 @@
+tidkula_ui:
+  imprint_file: '%kernel.project_dir%/config/local/imprint.html'
+  categories:
+    - { slug: calendars, label: category.calendars.label, singularLabel: category.calendars.singular, description: category.calendars.description, browseLabel: category.calendars.browse, emptyMessage: category.calendars.empty, structure: collection, type: 'https://momentful.io/date/vocab#Calendar' }
+    - { slug: events, label: category.events.label, singularLabel: category.events.singular, description: category.events.description, browseLabel: category.events.browse, emptyMessage: category.events.empty, structure: entry, type: 'https://schema.org/Event', excluded: ['https://momentful.io/date/vocab#Session'] }
+    - { slug: schedules, label: category.schedules.label, singularLabel: category.schedules.singular, description: category.schedules.description, browseLabel: category.schedules.browse, emptyMessage: category.schedules.empty, structure: collection, type: 'https://momentful.io/date/vocab#Schedule' }
+    - { slug: sessions, label: category.sessions.label, singularLabel: category.sessions.singular, description: category.sessions.description, browseLabel: category.sessions.browse, emptyMessage: category.sessions.empty, structure: entry, type: 'https://momentful.io/date/vocab#Session' }
+    - { slug: programmes, label: category.programmes.label, singularLabel: category.programmes.singular, description: category.programmes.description, browseLabel: category.programmes.browse, emptyMessage: category.programmes.empty, structure: collection, type: 'https://momentful.io/date/vocab#Programme' }

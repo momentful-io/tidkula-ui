@@ -1,0 +1,21 @@
+navigation.search: Suchen
+title.search: 'Suche – Tidkula'
+publication.more_information: "Weitere Informationen"
+category.sessions.singular: Sitzung
+date.timestamp: 'yyyy-MM-dd HH:mm'
+date.civil: yyyy-MM-dd
+error.http_404: Nicht gefunden
+error.narrow_query: Suche eingrenzen
+error.unavailable: vorübergehend nicht verfügbar
+dialog.ok: Bestätigen
+dialog.clear: Leeren
+event.status.cancelled: Abgesagt
+event.status.postponed: Verschoben
+event.status.rescheduled: Neu angesetzt
+event.status.moved_online: Online verlegt
+
+publication.by: Von
+publication.attendance.label: "Teilnahme:"
+publication.attendance.offline: Vor Ort
+publication.attendance.online: Online
+publication.attendance.hybrid: Hybrid

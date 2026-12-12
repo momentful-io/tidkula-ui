@@ -1,0 +1,32 @@
+{% extends "base.html.twig" %}
+{% block title %}{{ 'title.about'|trans }}{% endblock %}
+{% block body %}
+  <h1>
+    {{ 'about.heading'|trans }}
+  </h1>
+  <p>
+    {{ 'about.description'|trans }}
+  </p>
+  <p>
+    {% set initiative %}<a href="https://momentful.io/">Momentful I/O</a>{% endset %}{{ 'about.initiative'|trans({'%initiative%': initiative})|raw }}
+  </p>
+  <ul>
+    <li>
+      <a href="{{ path('tidkula_date_service') }}">{{ 'about.discovery'|trans }}</a>
+    </li>
+    <li>
+      <a href="https://momentful.io/date/">{{ 'about.protocol'|trans }}</a>
+    </li>
+    <li>
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">{{ 'about.license'|trans }}</a>
+    </li>
+    {% if source_code.url %}
+      <li>
+        <a href="{{ https_url(source_code.url) }}" rel="noreferrer">{{ 'about.source'|trans }}</a>
+      </li>
+    {% endif %}
+  </ul>
+  <p>
+    {{ 'about.rights'|trans }}
+  </p>
+{% endblock %}

@@ -1,0 +1,94 @@
+{
+    "name": "tidkula/ui",
+    "description": "Web application for finding public temporal content, like calendars, events and schedules",
+    "type": "project",
+    "license": "AGPL-3.0-only",
+    "require": {
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "php": ">=8.3",
+        "psr/log": "^3.0",
+        "symfony/config": "^7.4.23 || ^8.1.11",
+        "symfony/console": "^7.4 || ^8.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/dotenv": "^7.4 || ^8.0",
+        "symfony/event-dispatcher": "^7.4 || ^8.0",
+        "symfony/framework-bundle": "^7.4.24 || ^8.1.12",
+        "symfony/http-foundation": "^7.4.23 || ^8.1.11",
+        "symfony/http-kernel": "^7.4.24 || ^8.1.12",
+        "symfony/routing": "^7.4.24 || ^8.1.12",
+        "symfony/translation": "^7.4 || ^8.0",
+        "symfony/translation-contracts": "^3.6",
+        "symfony/twig-bridge": "^7.4 || ^8.0",
+        "symfony/twig-bundle": "^7.4 || ^8.0",
+        "symfony/yaml": "^7.4.23 || ^8.1.11",
+        "tidkula/core": "0.0.1",
+        "twig/twig": "^3.31.1"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "masterminds/html5": "^2.12",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5.50",
+        "symfony/browser-kit": "^7.4 || ^8.0",
+        "symfony/clock": "^7.4 || ^8.0",
+        "symfony/dom-crawler": "^7.4.12 || ^8.0.12",
+        "symfony/filesystem": "^7.4.23 || ^8.1.11",
+        "symfony/http-client": "^7.4.24 || ^8.1.12",
+        "symfony/http-client-contracts": "^3.6",
+        "symfony/process": "^7.4.5 || ^8.0.5",
+        "symfony/service-contracts": "^3.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/",
+            "App\\Development\\": "dev/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=512M",
+        "format:check": "php-cs-fixer fix --dry-run --diff --using-cache=no --sequential",
+        "lint": "find src config tests dev public -name '*.php' -print0 | xargs -0 -n1 php -l"
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true,
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.3.0"
+        }
+    },
+    "support": {
+        "issues": "https://github.com/momentful-io/tidkula-ui/issues",
+        "source": "https://github.com/momentful-io/tidkula-ui",
+        "docs": "https://github.com/momentful-io/tidkula-ui/blob/main/docs/production.md",
+        "security": "https://github.com/momentful-io/.github/blob/main/SECURITY.md"
+    },
+    "homepage": "https://tidkula.org",
+    "keywords": [
+        "calendar",
+        "events",
+        "programme",
+        "discovery",
+        "search",
+        "date-protocol",
+        "symfony",
+        "momentful"
+    ],
+    "authors": [
+        {
+            "name": "Yoveno GmbH",
+            "homepage": "https://yoveno.com"
+        },
+        {
+            "name": "Tidkula contributors",
+            "homepage": "https://github.com/momentful-io/tidkula-ui/graphs/contributors"
+        }
+    ]
+}

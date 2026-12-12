@@ -1,0 +1,7 @@
+controllers:
+  resource: '../src/Controller/'
+  type: attribute
+
+date:
+  resource: '@TidkulaCoreBundle/config/routes.php'
+  prefix: /date

@@ -1,0 +1,130 @@
+{% macro text(value, fallback = null) %}
+  {%- set text = display_text(value, fallback) -%}
+  <span lang="{{ text.language|default('') }}">{{ text.value }}</span>
+{%- endmacro %}
+{% macro names(items, withTime = false) %}
+  <ul class="directory-list">
+    {% for item in items %}
+      <li><a href="{{ query_url(path('tidkula_detail'), {id: item.id}) }}">{{ _self.text(item.name, item.defaultLanguage) }}</a>{{ _self.start(item.time, withTime, item.eventStatus) }}</li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{% macro pagination(result, filters, route, routeParameters = {}) %}
+  {% if result.lastPage > 1 %}
+    <nav class="pagination" aria-label="{{ 'pagination.label'|trans }}">
+      {% if result.page > 1 %}
+        <a rel="prev" href="{{ query_url(path(route, routeParameters), filters|merge({page: result.page - 1})) }}">{{ 'pagination.back'|trans }}</a>
+      {% endif %}
+      {% set previous = 0 %}
+      {% set numbers = [1, 2, 3, 4, result.page - 2, result.page - 1, result.page, result.page + 1, result.page + 2, result.lastPage]|sort %}
+      {% for number in numbers %}
+        {% if number >= 1 and number <= result.lastPage and number != previous and (number == 1 or number == result.lastPage or (number >= result.page - 2 and number <= result.page + 2) or (result.page < 3 and number <= 4)) %}
+          {% if previous > 0 and number > previous + 1 %}
+            <span aria-hidden="true">…</span>
+          {% endif %}
+          {% if number == result.page %}
+            <span class="current-page" aria-current="page">{{ number }}</span>
+          {% else %}
+            <a href="{{ query_url(path(route, routeParameters), filters|merge({page: number})) }}">{{ number }}</a>
+          {% endif %}
+          {% set previous = number %}
+        {% endif %}
+      {% endfor %}
+      {% if result.page < result.lastPage %}
+        <a rel="next" href="{{ query_url(path(route, routeParameters), filters|merge({page: result.page + 1})) }}">{{ 'pagination.next'|trans }}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endmacro %}
+{% macro event_status(status, lower = false) %}
+  {%- set key = {'https://schema.org/EventCancelled':'event.status.cancelled', 'https://schema.org/EventPostponed':'event.status.postponed', 'https://schema.org/EventRescheduled':'event.status.rescheduled', 'https://schema.org/EventMovedOnline':'event.status.moved_online'}[status|default('')]|default(null) -%}
+  {%- if key is not null -%}
+    <span class="event-status">{{ lower ? key|trans|lower : key|trans }}</span>
+  {%- endif -%}
+{% endmacro %}
+{% macro time(time, eventStatus = null) %}
+  {%- set status = _self.event_status(eventStatus)|trim -%}
+  {%- if time is not null or status is not empty -%}
+    <span class="record-time">
+    {%- set allDay = time is not null and time.kind.value == 'date' -%}
+    {%- set unknownEnd = time is not null and time.kind.value == 'start' -%}
+    {%- if time is not null -%}
+      {%- if allDay -%}
+        <time datetime="{{ time.start }}">{{ ui_date(time.start, 'date.civil') }}</time>
+        {%- set inclusive = date(time.end, 'UTC')|date_modify('-1 day')|date('Y-m-d', 'UTC') -%}
+        {%- if inclusive != time.start -%}
+          {{ ' – ' }}<time datetime="{{ inclusive }}">{{ ui_date(inclusive, 'date.civil') }}</time>
+        {%- endif -%}
+      {%- else -%}
+        {%- set start = time.at|default(time.start) -%}
+        {%- set zone = time.timezone|default('UTC') -%}
+        <time datetime="{{ start }}">{{ ui_date(start, 'date.timestamp', zone) }}</time>
+        {%- if time.end is not null -%}
+          {{ ' – ' }}<time datetime="{{ time.end }}">{{ ui_interval_end(start, time.end, zone) }}</time>
+        {%- endif -%}
+        {{ ' ' ~ zone }}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if allDay or unknownEnd or status is not empty -%}
+      {{ time is not null ? ' (' : '(' }}
+      {%- if allDay -%}{{ 'time.all_day'|trans|lower }}{%- elseif unknownEnd -%}{{ 'time.end_unknown'|trans|lower }}{%- endif -%}
+      {%- if status is not empty -%}{{ allDay or unknownEnd ? ', ' : '' }}{{ _self.event_status(eventStatus, true) }}{%- endif -%})
+    {%- endif -%}
+    </span>
+  {%- endif -%}
+{% endmacro %}
+{% macro publisher(source, uri) %}
+  <a href="{{ query_url(path('tidkula_publisher'), {id: uri}) }}">{%- if source is not null and source.displayName is not null -%}{{ _self.text(source.displayName) }}{%- else -%}{{ url_host(source.url|default(uri)) }}{%- endif -%}</a>
+{% endmacro %}
+{% macro place(location, fallback = null) %}
+  {%- set postal = location.address.postalCode|default('') -%}
+  {%- set locality = location.address.addressLocality|default('') -%}
+  {%- set parts = [] -%}
+  {%- for part in [location.address.streetAddress|default(null), (postal ~ ' ' ~ locality)|trim, location.address.addressRegion|default(null), location.address.addressCountry|default(null)] -%}
+    {%- if part is not null and part != '' -%}{%- set parts = parts|merge([part]) -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if location.name is not null -%}{{ _self.text(location.name, fallback) }}{%- endif -%}
+  {%- if parts is not empty -%}{{ location.name is not null ? ', ' : '' }}{{ parts|join(', ') }}{%- endif -%}
+  {%- if location.geo is not null -%}{{ location.name is not null or parts is not empty ? ' (' : '(' }}<a href="{{ 'https://www.openstreetmap.org/?mlat=' ~ location.geo.latitude ~ '&mlon=' ~ location.geo.longitude ~ '#map=16/' ~ location.geo.latitude ~ '/' ~ location.geo.longitude }}" rel="noreferrer">{{ 'publication.map'|trans }}</a>){%- endif -%}
+{% endmacro %}
+
+{% macro sort(sort, filters, allowDate = true) %}
+  <form method="get" class="sort-form">
+    <label for="sort">
+      {{ 'sort.label'|trans }}
+    </label>
+    <select name="sort" id="sort">
+      <option value="name" {{ sort == 'name' ? 'selected' : '' }}>
+        {{ 'sort.ascending'|trans }}
+      </option>
+      <option value="name-desc" {{ sort == 'name-desc' ? 'selected' : '' }}>
+        {{ 'sort.descending'|trans }}
+      </option>
+      {% if allowDate %}
+        <option value="date" {{ sort == 'date' ? 'selected' : '' }}>
+          {{ 'sort.date'|trans }}
+        </option>
+      {% endif %}
+    </select>
+    {% if filters.publisher is defined %}
+      <input type="hidden" name="publisher" value="{{ filters.publisher }}">
+    {% endif %}
+    <button type="submit" class="secondary">
+      {{ 'sort.apply'|trans }}
+    </button>
+  </form>
+{% endmacro %}
+
+{% macro start(time, withTime = false, eventStatus = null) %}
+  {%- set status = _self.event_status(eventStatus)|trim -%}
+  {%- if time is not null or status is not empty -%}
+    {{ ' (' }}
+    {%- if time is not null -%}
+      {%- set value = time.at|default(time.start) -%}
+      {%- set zone = time.kind.value == 'date' ? 'UTC' : time.timezone|default('UTC') -%}
+      {%- set pattern = withTime and time.kind.value != 'date' ? 'date.timestamp' : 'date.civil' -%}
+      <time datetime="{{ value }}">{{ ui_date(value, pattern, zone) }}</time>
+    {%- endif -%}
+    {%- if status is not empty -%}{{ time is not null ? ', ' : '' }}{{ _self.event_status(eventStatus, true) }}{%- endif -%})
+  {%- endif -%}
+{% endmacro %}

@@ -1,0 +1,29 @@
+{% extends "base.html.twig" %}
+{% block title %}
+  {{ 'title.browse'|trans }}
+{% endblock %}
+{% block body %}
+  <h1>
+    {{ 'navigation.browse'|trans }}
+  </h1>
+  <div class="category-cards">
+    {% for category in ui_settings.categories %}
+      <article>
+        <h2>
+          {{ category.label|trans }}
+        </h2>
+        <p>
+          {{ category.description|trans }}
+        </p><a class="button primary" href="{{ path(category.structure.value == 'collection' ? 'tidkula_collection_category' : 'tidkula_entry_category', {category:category.slug}) }}">{{ category.browseLabel|trans }}</a>
+      </article>
+    {% endfor %}
+    <article>
+      <h2>
+        {{ 'directory.publishers'|trans }}
+      </h2>
+      <p>
+        {{ 'directory.publisher_description'|trans }}
+      </p> <a class="button primary" href="{{ path('tidkula_publishers') }}">{{ 'directory.browse_publishers'|trans }}</a>
+    </article>
+  </div>
+{% endblock %}

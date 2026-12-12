@@ -1,0 +1,84 @@
+{% extends "base.html.twig" %}
+{% import 'macros.html.twig' as m %}
+{% set r = publication.record %}
+{% block title %}{{ 'title.named'|trans({'%name%': display_text(r.name, r.defaultLanguage).value}) }}{% endblock %}
+{% block main_class %}content-main detail-page{% endblock %}
+{% block body %}
+  <article class="publication">
+    <p class="record-category">{{ ui_settings.categoryLabel(r.structure, r.contentTypes)|trans }}</p>
+    <h1>{{ m.text(r.name, r.defaultLanguage) }}</h1>
+    <p class="publication-publisher">{{ 'publication.by'|trans }} {{ m.publisher(publisher, publication.publisher) }}</p>
+    {% set facts %}
+      {% if r.time is not null %}
+        <li><strong>{{ 'publication.when'|trans }}</strong> {{ m.time(r.time) }}</li>
+      {% endif %}
+      {% set status = m.event_status(r.eventStatus) %}
+      {% if status|trim is not empty %}
+        <li><strong>{{ 'publication.status'|trans }}</strong> {{ status }}</li>
+      {% endif %}
+      {% if r.location is not null %}
+        {% set place = m.place(r.location, r.defaultLanguage) %}
+        {% if place|trim is not empty %}
+          <li class="location"><strong>{{ 'publication.where'|trans }}</strong> {{ place }}</li>
+        {% endif %}
+      {% endif %}
+      {% if r.virtualLocation is not null and https_url(r.virtualLocation.url) %}
+        <li><strong>{{ 'publication.online'|trans }}</strong> <a href="{{ https_url(r.virtualLocation.url) }}" rel="noreferrer">{%- if r.virtualLocation.name is not null -%}{{ m.text(r.virtualLocation.name, r.defaultLanguage) }}{%- else -%}{{ 'publication.virtual'|trans }}{%- endif -%}</a></li>
+      {% endif %}
+      {% if r.eventAttendanceMode is not null %}
+        <li><strong>{{ 'publication.attendance.label'|trans }}</strong> {{ {'https://schema.org/OfflineEventAttendanceMode':'publication.attendance.offline','https://schema.org/OnlineEventAttendanceMode':'publication.attendance.online','https://schema.org/MixedEventAttendanceMode':'publication.attendance.hybrid'}[r.eventAttendanceMode.value]|trans }}</li>
+      {% endif %}
+    {% endset %}
+    {% if facts|trim is not empty %}
+      <hr>
+      <ul class="publication-facts">{{ facts }}</ul>
+      <hr>
+    {% endif %}
+    {% if r.summary is not null %}
+      <p class="description">{{ m.text(r.summary, r.defaultLanguage) }}</p>
+    {% endif %}
+    {% if https_url(r.url) %}
+      <h2>{{ 'publication.more_information'|trans }}</h2>
+      <ul class="more-information"><li><a href="{{ https_url(r.url) }}" rel="noreferrer">{{ r.url }}</a></li></ul>
+    {% endif %}
+    <h2>{{ 'publication.representations'|trans }}</h2>
+    <ul>
+      {% for rep in r.representations %}
+        {% if https_url(rep.href) %}
+          <li><a href="{{ https_url(rep.href) }}" rel="noreferrer">{{ {'text/calendar':'format.icalendar','application/calendar+xml':'format.xcal','application/calendar+json':'format.jcal','application/json':'format.json','application/xml':'format.xml'}[rep.mediaType]|default(rep.mediaType)|trans }}</a>{% if rep.language is not null %} ({{ rep.language }}){% endif %}</li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    {% if parents is not empty %}
+      <h2>{{ 'publication.part_of'|trans }}</h2>
+      <ul>
+        {% for parent in parents %}
+          <li><a href="{{ query_url(path('tidkula_detail'), {id:parent.id}) }}">{{ m.text(parent.record.name, parent.record.defaultLanguage) }}</a> ({{ ui_settings.categoryLabel(parent.record.structure, parent.record.contentTypes)|trans }})</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if r.keywords is not empty %}
+      <h2>{{ 'publication.keywords'|trans }}</h2>
+      <ul class="keywords">{% for keyword in r.keywords %}<li>{{ keyword }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if r.media is not empty %}
+      <h2>{{ 'publication.images'|trans }}</h2>
+      <ul>
+        {% for media in r.media %}
+          {% if https_url(media.url) %}
+            <li><a href="{{ https_url(media.url) }}" rel="noreferrer">{{ ('publication.media_role.' ~ media.role.value)|trans }}{% if media.alt is not null %}: {{ m.text(media.alt, r.defaultLanguage) }}{% endif %}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if contents.count > 0 %}
+      <section class="contents">
+        <h2>{{ 'publication.contents'|trans }}</h2>
+        {{ m.names(contents.items, 'https://momentful.io/date/vocab#Schedule' in r.contentTypes) }}{{ m.pagination(contents, filters, 'tidkula_detail') }}
+      </section>
+    {% endif %}
+    {% if r.license is not null %}
+      <p class="metadata-license">{{ 'publication.license'|trans }} {% if https_url(r.license) %}<a href="{{ https_url(r.license) }}" rel="license noreferrer">{{ r.license }}</a>{% else %}{{ r.license }}{% endif %}</p>
+    {% endif %}
+  </article>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html.twig" %}
+{% import 'macros.html.twig' as m %}
+{% block title %}
+  {{ (home ? 'title.home' : 'title.search')|trans }}
+{% endblock %}
+{% block main_class %}{{ home ? 'home-main' : 'content-main search-page' ~ (results is not null and results.items is not empty ? ' has-results' : '') }}{% endblock %}
+{% block body %}
+  <h1 class="sr-only">{{ (home ? 'title.home' : 'search.results')|trans }}</h1>
+  {% if home %}
+    <div class="home-search">
+      <div class="hero-logo" aria-hidden="true">
+        {% include "icons/logo.svg.twig" %}
+      </div>
+    {% endif %}
+    <form action="{{ path('tidkula_search') }}" method="get" class="search-form" data-immediate="{{ home ? 'false' : 'true' }}">
+      <div class="search-bar">
+        <label for="query" class="sr-only">
+          {{ 'search.label'|trans }}
+        </label><input id="query" name="q" type="search" value="{{ filters.q|default('') }}" autocomplete="off">
+        <button type="submit" class="primary">
+          {{ 'search.submit'|trans }}
+        </button>
+      </div>
+      <div class="filter-pills">
+        {% set from = filters.from|default('') %}
+        {% set to = filters.to|default('') %}
+        {% set dateValue = from and to ? from ~ ' – ' ~ to : (from ? 'filter.from'|trans({'%date%': from}) : (to ? 'filter.to'|trans({'%date%': to}) : '')) %}
+        {% set publisherValue = filters.publisher|default('') ? url_host(filters.publisher) : '' %}
+        {% for publisher in publishers %}
+          {% if filters.publisher|default("") == publisher.publisher %}
+            {% set publisherValue = display_text(publisher.displayName).value ?: url_host(publisher.url ?: publisher.publisher) %}
+          {% endif %}
+        {% endfor %}
+        {% for key, label in {type: 'filter.type', date: 'filter.date', location: 'filter.location', publisher: 'filter.publisher'} %}
+          {% set value = key == 'type' ? category.label|default('')|trans : (key == 'date' ? dateValue : (key == 'publisher' ? publisherValue : filters.location|default(''))) %}
+          <button type="button" class="filter-pill {{ value ? 'active' : '' }}" data-dialog="filter-{{ key }}" aria-haspopup="dialog" hidden>
+            {{ value ?: label|trans }}
+          </button>
+        {% endfor %}
+      </div>
+      {% for key, title in {type: 'filter.type', date: 'filter.date_range', location: 'filter.location', publisher: 'filter.publisher'} %}
+        <fieldset class="filter-fields" id="fields-{{ key }}" data-filter="{{ key }}">
+          <legend>{{ title|trans }}</legend>
+          {% if key == "date" %}
+            <label for="date-from">
+              {{ 'filter.start'|trans }}
+            </label><input id="date-from" type="date" name="from" value="{{ filters.from|default('') }}">
+            <label for="date-to">
+              {{ 'filter.end'|trans }}
+            </label><input id="date-to" type="date" name="to" value="{{ filters.to|default('') }}">
+          {% elseif key == 'type' %}
+            <label for="type">
+              {{ 'filter.type_label'|trans }}
+            </label>
+            <select id="type" name="type">
+              <option value="">
+                {{ 'filter.all_types'|trans }}
+              </option>
+              {% for category in ui_settings.categories %}
+                <option value="{{ category.slug }}" {{ filters.type|default("") == category.slug ? 'selected' : '' }}>
+                  {{ category.label|trans }}
+                </option>
+              {% endfor %}
+            </select>
+          {% elseif key == 'publisher' %}
+            <label for="publisher">
+              {{ 'filter.publisher_label'|trans }}
+            </label>
+            <select id="publisher" name="publisher" data-directory="{{ path('tidkula_publishers') }}">
+              <option value="">
+                {{ 'filter.all_publishers'|trans }}
+              </option>
+              {% if filters.publisher is defined %}
+                <option value="{{ filters.publisher }}" selected>
+                  {{ publisherValue }}
+                </option>
+              {% endif %}
+              {% for publisher in publishers %}
+                {% if publisher.publisher != filters.publisher|default("") %}
+                  <option value="{{ publisher.publisher }}" {{ filters.publisher|default("") == publisher.publisher ? 'selected' : '' }}>
+                    {{ display_text(publisher.displayName).value ?: url_host(publisher.publisher) }}
+                  </option>
+                {% endif %}
+              {% endfor %}
+            </select>
+            <p>
+              <a href="{{ path('tidkula_publishers') }}">{{ 'filter.browse_publishers'|trans }}</a>
+            </p>
+          {% else %}
+            <label for="location">
+              {{ 'filter.location_label'|trans }}
+            </label><input id="location" type="text" name="location" maxlength="512" value="{{ filters.location|default('') }}">
+          {% endif %}
+        </fieldset>
+      {% endfor %}
+    </form>
+    {% if home %}
+    </div>
+  {% endif %}
+  {% if results is not null %}
+    <section class="results" aria-label="{{ 'search.results'|trans }}">
+      {% for item in results.items %}
+        {% set p = item.publication %}
+        {% set r = p.record %}
+        <article class="search-result">
+          <h2>
+            <a href="{{ query_url(path('tidkula_detail'), {id:p.id}) }}">{{ m.text(r.name, r.defaultLanguage) }}</a>
+          </h2>
+          <p class="result-meta">
+            {{ ui_settings.categoryLabel(r.structure, r.contentTypes)|trans }}
+            ·
+            {% set source = null %}
+            {% for publisher in publishers %}
+              {% if publisher.publisher == p.publisher %}
+                {% set source = publisher %}
+              {% endif %}
+            {% endfor %}
+            {{ m.publisher(source, p.publisher) }}
+            {% if r.time is not null or r.eventStatus is not null %}
+              <br>{{ m.time(r.time, r.eventStatus) }}
+            {% endif %}
+          </p>
+          {% if r.summary is not null %}
+            {% set summary = display_text(r.summary, r.defaultLanguage) %}
+            <p lang="{{ summary.language|default('') }}">
+              {{ excerpt(summary.value, ui_settings.descriptionLength) }}
+            </p>
+          {% endif %}
+        </article>
+      {% else %}
+        <p>
+          {{ 'search.none'|trans }}
+        </p>
+      {% endfor %}
+    </section> {{ m.pagination(results, filters, 'tidkula_search') }}
+  {% endif %}
+{% endblock %}

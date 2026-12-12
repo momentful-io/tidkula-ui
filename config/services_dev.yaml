@@ -1,0 +1,11 @@
+# Loaded only in dev; these classes use Composer's autoload-dev mapping to dev/.
+services:
+  App\Development\:
+    resource: '../dev/'
+    autowire: true
+    autoconfigure: true
+  App\Development\FixtureTransport:
+    decorates: tidkula_core.http_client
+    autowire: true
+    arguments:
+      $inner: '@App\Development\FixtureTransport.inner'

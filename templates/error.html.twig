@@ -1,0 +1,12 @@
+{% extends "base.html.twig" %}
+{% block title %}
+  {{ 'title.error'|trans({'%status%': status}) }}
+{% endblock %}
+{% block body %}
+  <h1>
+    {{ message }}
+  </h1>
+  <p>
+    <a href="{{ path('tidkula_home') }}">{{ 'error.return_home'|trans }}</a>
+  </p>
+{% endblock %}

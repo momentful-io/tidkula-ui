@@ -1,0 +1,11 @@
+/vendor/
+/var/
+/.env.local
+/.phpunit.cache/
+/.phpstan-cache/
+/config/reference.php
+/config/schema.json
+/config/local/
+/public/.htaccess
+/.php-cs-fixer.cache
+/.idea/
